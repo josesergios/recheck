@@ -125,7 +125,8 @@ input:focus-visible {
   background: rgba(11, 17, 32, 0.96);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  padding: calc(14px + var(--safe-top)) calc(16px + var(--safe-right)) 10px calc(16px + var(--safe-left));
+  padding: calc(12px + var(--safe-top)) calc(16px + var(--safe-right)) 10px calc(16px + var(--safe-left));
+  border-bottom: 1px solid var(--border);
   z-index: 20;
 }
 
@@ -134,7 +135,6 @@ input:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 14px;
 }
 
 .brand {
@@ -776,30 +776,42 @@ input:focus-visible {
    Main Scrollable Content & Category Cards (matching mockup)
    ========================================================================== */
 
-.app-main {
+.app-scroll-area {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior-y: contain;
   scrollbar-width: thin;
   scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
-  padding: 8px calc(16px + var(--safe-right)) 96px calc(16px + var(--safe-left));
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  padding-bottom: calc(96px + var(--safe-bottom));
 }
 
-.app-main::-webkit-scrollbar {
+.app-scroll-area::-webkit-scrollbar {
   width: 6px;
 }
 
-.app-main::-webkit-scrollbar-track {
+.app-scroll-area::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.app-main::-webkit-scrollbar-thumb {
+.app-scroll-area::-webkit-scrollbar-thumb {
   background: rgba(148, 163, 184, 0.24);
   border-radius: 999px;
+}
+
+.scroll-header-section {
+  flex-shrink: 0;
+  padding: 12px calc(16px + var(--safe-right)) 8px calc(16px + var(--safe-left));
+}
+
+.app-main {
+  flex-shrink: 0;
+  padding: 6px calc(16px + var(--safe-right)) 0 calc(16px + var(--safe-left));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .category-card {
@@ -1751,7 +1763,15 @@ input:focus-visible {
   }
 
   .app-header {
-    padding: 18px 28px 14px;
+    padding: 14px 28px 12px;
+  }
+
+  .app-scroll-area {
+    padding-bottom: 104px;
+  }
+
+  .scroll-header-section {
+    padding: 16px 28px 12px;
   }
 
   .controls-bar {
@@ -1772,7 +1792,7 @@ input:focus-visible {
   }
 
   .app-main {
-    padding: 20px 28px 104px;
+    padding: 12px 28px 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;

@@ -74,104 +74,121 @@
           </button>
         </div>
       </div>
+    </header>
 
-      <!-- Abas horizontais retangulares arredondadas -->
-      <div class="tabs-row">
-        <div class="list-tabs-wrap">
-          <nav id="list-tabs" class="list-tabs" role="tablist" aria-label="Suas listas"></nav>
-        </div>
-        <div class="tabs-actions">
-          <button id="btn-new-list" class="btn-tab-add" type="button" aria-label="Criar nova lista" title="Nova lista">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Resumo da lista ativa (título + progresso inline) -->
-      <div class="active-list-summary">
-        <div class="active-title-row">
-          <h2 id="active-list-title" class="active-list-title">Viagem</h2>
-          <div class="active-title-badges">
-            <span id="offline-pill" class="offline-pill" hidden>Offline · salvo local</span>
-            <span id="shared-list-badge" class="shared-list-badge" hidden>Compartilhada</span>
+    <div class="app-scroll-area">
+      <div class="scroll-header-section">
+        <!-- Abas horizontais retangulares arredondadas -->
+        <div class="tabs-row">
+          <div class="list-tabs-wrap">
+            <nav id="list-tabs" class="list-tabs" role="tablist" aria-label="Suas listas"></nav>
           </div>
-        </div>
-
-        <div class="progress-inline-row">
-          <span id="progress-text" class="progress-text">0 / 0 itens</span>
-          <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-container" aria-label="Progresso da lista">
-            <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Banner somente leitura (quando visitante sem login abre ?list=ID público) -->
-      <div id="readonly-banner" class="readonly-banner" hidden role="region" aria-label="Modo visualização">
-        <span class="readonly-text">Modo visualização. Entre com Google para editar se foi convidado.</span>
-        <button id="btn-readonly-signin" class="btn-readonly-signin" type="button">Entrar</button>
-      </div>
-
-      <!-- Linha de filtros alinhados + busca sempre à mão -->
-      <div class="controls-bar">
-        <div class="controls-top-row">
-          <div class="controls-pills">
-            <button id="btn-sort-pending" class="filter-pill" type="button" aria-pressed="false" title="Colocar pendentes no topo de cada categoria">
-              Pendentes 1º
-            </button>
-            <button id="btn-reorder-mode" class="filter-pill" type="button" aria-pressed="false" title="Reordenar categorias e itens">
-              ⇅ Ordenar
-            </button>
-            <button id="btn-toggle-collapse-all" class="filter-pill filter-pill-icon" type="button" aria-pressed="false" aria-label="Recolher todas as categorias" title="Recolher todas as categorias">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="7 15 12 20 17 15"></polyline>
-                <polyline points="7 9 12 4 17 9"></polyline>
+          <div class="tabs-actions">
+            <button id="btn-new-list" class="btn-tab-add" type="button" aria-label="Criar nova lista" title="Nova lista">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
               </svg>
             </button>
           </div>
-          <label class="hide-completed-row" for="toggle-hide-completed">
-            <span class="hide-completed-label">Ocultar feitos</span>
-            <span class="toggle-control">
-              <input id="toggle-hide-completed" type="checkbox" class="toggle-input">
-              <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
-            </span>
-          </label>
         </div>
 
-        <div class="search-box">
-          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input id="search-input" class="search-input" type="search" placeholder="Buscar item ou categoria..." aria-label="Buscar item ou categoria" autocomplete="off">
-          <button id="btn-clear-search" class="search-clear" type="button" hidden aria-label="Limpar busca">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
+        <!-- Resumo da lista ativa (título + progresso inline) -->
+        <div class="active-list-summary">
+          <div class="active-title-row">
+            <h2 id="active-list-title" class="active-list-title">Viagem</h2>
+            <div class="active-title-badges">
+              <span id="offline-pill" class="offline-pill" hidden>Offline · salvo local</span>
+              <span id="shared-list-badge" class="shared-list-badge" hidden>Compartilhada</span>
+            </div>
+          </div>
+
+          <div class="progress-inline-row">
+            <span id="progress-text" class="progress-text">0 / 0 itens</span>
+            <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-container" aria-label="Progresso da lista">
+              <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner somente leitura (quando visitante sem login abre ?list=ID público) -->
+        <div id="readonly-banner" class="readonly-banner" hidden role="region" aria-label="Modo visualização">
+          <span class="readonly-text">Modo visualização. Entre com Google para editar se foi convidado.</span>
+          <button id="btn-readonly-signin" class="btn-readonly-signin" type="button">Entrar</button>
+        </div>
+
+        <!-- Linha de filtros alinhados + busca sempre à mão -->
+        <div class="controls-bar">
+          <div class="controls-top-row">
+            <div class="controls-pills">
+              <button id="btn-sort-pending" class="filter-pill" type="button" aria-pressed="false" title="Colocar pendentes no topo de cada categoria">
+                Pendentes 1º
+              </button>
+              <button id="btn-reorder-mode" class="filter-pill" type="button" aria-pressed="false" title="Reordenar categorias e itens">
+                ⇅ Ordenar
+              </button>
+              <button id="btn-toggle-collapse-all" class="filter-pill filter-pill-icon" type="button" aria-pressed="false" aria-label="Recolher todas as categorias" title="Recolher todas as categorias">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="7 15 12 20 17 15"></polyline>
+                  <polyline points="7 9 12 4 17 9"></polyline>
+                </svg>
+              </button>
+            </div>
+            <label class="hide-completed-row" for="toggle-hide-completed">
+              <span class="hide-completed-label">Ocultar feitos</span>
+              <span class="toggle-control">
+                <input id="toggle-hide-completed" type="checkbox" class="toggle-input">
+                <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+              </span>
+            </label>
+          </div>
+
+          <div class="search-box">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-          </button>
+            <input id="search-input" class="search-input" type="search" placeholder="Buscar item ou categoria..." aria-label="Buscar item ou categoria" autocomplete="off">
+            <button id="btn-clear-search" class="search-clear" type="button" hidden aria-label="Limpar busca">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
         </div>
-      </div>
 
-      <!-- Faixa celebratória ao completar 100% da lista -->
-      <div id="complete-banner" class="complete-banner" hidden role="status" aria-live="polite">
-        <div class="complete-banner-copy">
-          <strong>Tudo pronto! 🎉</strong>
-          <span>Todos os itens desta lista foram concluídos.</span>
+        <!-- Faixa celebratória ao completar 100% da lista -->
+        <div id="complete-banner" class="complete-banner" hidden role="status" aria-live="polite">
+          <div class="complete-banner-copy">
+            <strong>Tudo pronto! 🎉</strong>
+            <span>Todos os itens desta lista foram concluídos.</span>
+          </div>
+          <button id="btn-complete-reset" class="btn-complete-reset" type="button">Resetar</button>
         </div>
-        <button id="btn-complete-reset" class="btn-complete-reset" type="button">Resetar</button>
-      </div>
 
-      <!-- Banner de instalação 1-toque (Android / Chrome / Edge) -->
-      <div id="pwa-install-banner" class="ios-install-banner" hidden role="region" aria-label="Instalar aplicativo">
-        <span class="ios-install-text">
-          Instale o <strong>CheckSync</strong> na tela inicial para abrir em tela cheia e usar offline.
-        </span>
-        <div class="install-banner-actions">
-          <button id="btn-pwa-install" class="btn-install-cta" type="button">Instalar</button>
-          <button id="btn-dismiss-pwa-banner" class="ios-install-close" type="button" aria-label="Dispensar aviso de instalação">
+        <!-- Banner de instalação 1-toque (Android / Chrome / Edge) -->
+        <div id="pwa-install-banner" class="ios-install-banner" hidden role="region" aria-label="Instalar aplicativo">
+          <span class="ios-install-text">
+            Instale o <strong>CheckSync</strong> na tela inicial para abrir em tela cheia e usar offline.
+          </span>
+          <div class="install-banner-actions">
+            <button id="btn-pwa-install" class="btn-install-cta" type="button">Instalar</button>
+            <button id="btn-dismiss-pwa-banner" class="ios-install-close" type="button" aria-label="Dispensar aviso de instalação">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dica discreta de instalação no iPhone -->
+        <div id="ios-install-banner" class="ios-install-banner" hidden role="region" aria-label="Instalar no iPhone">
+          <span class="ios-install-text">
+            Instale no iPhone: toque em <strong>Compartilhar</strong> e depois em <strong>Adicionar à Tela de Início</strong>.
+          </span>
+          <button id="btn-dismiss-ios-banner" class="ios-install-close" type="button" aria-label="Dispensar aviso de instalação">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -180,22 +197,9 @@
         </div>
       </div>
 
-      <!-- Dica discreta de instalação no iPhone -->
-      <div id="ios-install-banner" class="ios-install-banner" hidden role="region" aria-label="Instalar no iPhone">
-        <span class="ios-install-text">
-          Instale no iPhone: toque em <strong>Compartilhar</strong> e depois em <strong>Adicionar à Tela de Início</strong>.
-        </span>
-        <button id="btn-dismiss-ios-banner" class="ios-install-close" type="button" aria-label="Dispensar aviso de instalação">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- Conteúdo principal -->
-    <main id="checklist-container" class="app-main"></main>
+      <!-- Conteúdo principal -->
+      <main id="checklist-container" class="app-main"></main>
+    </div>
 
     <!-- Barra inferior fixa (50/50 igual ao mockup) -->
     <footer class="app-footer">
